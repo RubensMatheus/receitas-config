@@ -32,7 +32,7 @@ spring:
                   maxBackoff: 500ms
                   factor: 2
                   basedOnPreviousValue: false
-            - AddResponseHeader=X-Livro-Receitas, gateway
+            - AddResponseHeader=X-Livro-Receitas, gateway-v2
             - name: RequestRateLimiter
               args:
                 key-resolver: "#{@chaveUnica}"

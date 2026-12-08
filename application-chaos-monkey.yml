@@ -1,0 +1,19 @@
+chaos:
+  monkey:
+    enabled: false
+    watcher:
+      controller: false
+      rest-controller: true
+      service: true
+    assaults:
+      level: 5
+      latency-active: false
+      latency-range-start: 1000
+      latency-range-end: 3000
+      exceptions-active: true
+      kill-application-active: false
+
+management:
+  endpoint:
+    chaosmonkey:
+      access: unrestricted

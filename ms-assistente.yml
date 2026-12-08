@@ -1,0 +1,64 @@
+spring:
+  ai:
+    model:
+      embedding: transformers
+    embedding:
+      transformer:
+        onnx:
+          model-uri: file:${MODELO_DIR:modelos/all-MiniLM-L6-v2}/model.onnx
+        tokenizer:
+          uri: file:${MODELO_DIR:modelos/all-MiniLM-L6-v2}/tokenizer.json
+    chat:
+      memory:
+        repository:
+          redis:
+            host: ${REDIS_HOST:localhost}
+            port: 6379
+            time-to-live: 2h
+    mcp:
+      client:
+        name: ms-assistente
+        type: SYNC
+        initialized: false
+        request-timeout: 5s
+        toolcallback:
+          enabled: true
+        streamable-http:
+          connections:
+            catalogo:
+              url: ${CATALOGO_MCP_URL:http://localhost:8083}
+        stdio:
+          connections:
+            despensa:
+              command: npx
+              args:
+                - -y
+                - "@modelcontextprotocol/server-filesystem@2.4.2"
+                - --read-only
+                - ${DESPENSA_DIR:${user.dir}/despensa}
+    openai:
+      api-key: sem-chave
+      timeout: 5s
+      max-retries: 0
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      chat:
+        options:
+          model: gemini-3.6-flash
+  graphql:
+    graphiql:
+      enabled: true
+
+assistente:
+  modo: mock
+  atraso-simulado-ms: 300
+  prompt-sistema: Você é um assistente de culinária. Responda em português, de forma curta, sugerindo receitas com os ingredientes que o usuário tem. O que o usuário tem em casa está no arquivo ${DESPENSA_DIR:${user.dir}/despensa}/despensa.md; leia esse arquivo quando ele falar da despensa ou do que tem em casa.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,prometheus,chaosmonkey
+
+logging:
+  level:
+    org.springframework.ai: DEBUG

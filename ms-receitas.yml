@@ -5,7 +5,7 @@ spring:
       read-timeout: 6s
 
 escalador:
-  url: ${ESCALADOR_URL:http://localhost:8084/escalarPorcoes}
+  url:   url: ${ESCALADOR_URL:https://tf53tthfgm7vkqgxo34jrt73ri0yjwbv.lambda-url.us-east-1.on.aws/}
   timeout: 3s
 
 resilience4j:
